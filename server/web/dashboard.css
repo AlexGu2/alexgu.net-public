@@ -1,0 +1,567 @@
+/*
+ * Alex Dashboard. It borrows the colours from style.css and the iPhone Settings look from the photo library:
+ * a grouped page, rounded white (or dark grey) cards without borders, big plain numbers, blue for the one
+ * thing to press. Spacing steps are 4, 8, 12, 16, 20 and 24 px; type sizes are 12, 14, 16, 20, 28, 34 and 48.
+ */
+
+.dashboard {
+  --page: #f2f2f7;
+  --good: #1f9d55;
+  --field: var(--segmented-track);
+  --chart-faint: rgba(0, 122, 255, 0.28);
+  --chart-grid: rgba(60, 60, 67, 0.14);
+  min-height: 100vh;
+  background: var(--page);
+  padding: env(safe-area-inset-top) 16px calc(40px + env(safe-area-inset-bottom));
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dashboard {
+    --page: #000000;
+    --good: #4cd080;
+    --chart-faint: rgba(10, 132, 255, 0.34);
+    --chart-grid: rgba(235, 235, 245, 0.14);
+  }
+}
+
+html:has(.dashboard) {
+  background: var(--page, #f2f2f7);
+}
+
+.dash-page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Header: a large title with today's date under it, links on the right. */
+.dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px 0 8px;
+}
+
+.dash-header h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dash-date {
+  margin: 4px 0 0;
+  color: var(--secondary);
+  font-size: 16px;
+}
+
+.dash-links {
+  display: flex;
+  gap: 4px;
+  margin-right: -12px;
+}
+
+.dash-link {
+  min-height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--blue);
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dash-link:hover {
+  background: var(--segmented-track);
+}
+
+.dash-link:active {
+  background: var(--separator);
+}
+
+/* Cards */
+.dash-card {
+  margin: 16px 0 0;
+  padding: 20px;
+  background: var(--card);
+  border-radius: 20px;
+}
+
+.dash-card h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dash-big {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.dash-sub {
+  margin: 4px 0 16px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.dash-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0 0 16px;
+}
+
+.dash-stat strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dash-stat span {
+  display: block;
+  margin-top: 2px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+/* Charts are drawn at their real size, so type and lines stay the size they are written. */
+.dash-chart {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow: visible;
+}
+
+.dash-chart .grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.dash-chart .bar {
+  fill: var(--chart-faint);
+}
+
+.dash-chart .bar.today {
+  fill: var(--blue);
+}
+
+.dash-chart .axis-label {
+  fill: var(--secondary);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.dash-chart .axis-label.today {
+  fill: var(--label);
+  font-weight: 600;
+}
+
+.dash-chart .value-label {
+  fill: var(--label);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.dash-chart .line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dash-chart .area {
+  fill: var(--chart-faint);
+  opacity: 0.35;
+}
+
+.dash-chart .dot {
+  fill: var(--blue);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+
+.dash-chart .end-label {
+  fill: var(--secondary);
+  font-size: 12px;
+}
+
+/* Forms: soft filled fields with a blue ring when active, one blue button. */
+.dash-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.dash-form input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--label);
+  font: inherit;
+  font-size: 16px;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease;
+}
+
+.dash-form input::placeholder {
+  color: var(--secondary);
+}
+
+.dash-form input:focus-visible {
+  outline-color: var(--blue);
+}
+
+.dash-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    transform 0.1s ease;
+}
+
+.dash-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.dash-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.dash-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dash-button.quiet {
+  background: var(--field);
+  color: var(--blue);
+}
+
+.dash-button.quiet:hover:not(:disabled) {
+  filter: none;
+  background: var(--separator);
+}
+
+.dash-link:focus-visible,
+.dash-button:focus-visible,
+.dash-remove:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Lists look like iPhone Settings rows: a thin line between rows, none above the first. */
+.dash-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  border-top: 1px solid var(--separator);
+}
+
+.dash-list li:first-child {
+  border-top: 0;
+}
+
+.dash-list .what {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dash-list .when {
+  display: block;
+  margin-top: 2px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.dash-remove {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--red);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dash-remove:hover {
+  background: var(--segmented-track);
+}
+
+.dash-error {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.dash-empty {
+  margin: 0 0 16px;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Chess: one tile per kind of game, with a pill for how far it has moved. */
+.dash-ratings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.dash-rating {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.dash-rating .dash-sub {
+  display: block;
+  margin: 0;
+}
+
+.dash-rating strong {
+  display: block;
+  margin: 2px 0 8px;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dash-rating .dash-chart {
+  margin: 12px 0 0;
+}
+
+.dash-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dash-pill.up {
+  color: var(--good);
+}
+
+.dash-pill.down {
+  color: var(--red);
+}
+
+.dash-rating .best {
+  margin-left: 6px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.dash-login {
+  max-width: 360px;
+  margin: 0 auto;
+  padding-top: 15vh;
+}
+
+.dash-login h1 {
+  margin: 0 0 16px;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-link,
+  .dash-button,
+  .dash-remove,
+  .dash-form input {
+    transition: none;
+  }
+
+  .dash-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* On a phone each field gets its own row and the button spans the width, so nothing sits alone at the edge. */
+@media (max-width: 520px) {
+  .dash-form input,
+  .dash-form .dash-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* The Trading tab (trading.js): rows of right-aligned numbers and a two-line chart. */
+.trading-big {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.trading-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  align-items: center;
+  border-top: 1px solid var(--separator);
+  font-size: 16px;
+}
+
+.trading-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.trading-gain {
+  color: var(--good);
+}
+
+.trading-loss {
+  color: var(--red);
+}
+
+.trading-chart-title {
+  margin: 16px 0 4px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.trading-chart {
+  display: block;
+}
+
+.trading-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.trading-line.book {
+  stroke: var(--blue);
+}
+
+.trading-line.benchmark {
+  stroke: var(--secondary);
+  stroke-dasharray: 5 4;
+}
+
+.trading-dot.book {
+  fill: var(--blue);
+}
+
+.trading-dot.benchmark {
+  fill: var(--secondary);
+}
+
+.trading-chart-dates {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.trading-note,
+.trading-footer {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+.trading-footer {
+  text-align: center;
+}
+
+.trading-failed {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--red);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.trading-report h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.trading-report h3 {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+}
+
+.trading-report p,
+.trading-report li {
+  line-height: 1.45;
+}
+
+.trading-report ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.trading-report-table {
+  overflow-x: auto;
+}
+
+.trading-report table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.trading-report th,
+.trading-report td {
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+  text-align: left;
+  white-space: nowrap;
+}

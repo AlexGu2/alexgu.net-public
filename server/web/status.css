@@ -1,0 +1,82 @@
+/* Server status page. It reuses the dashboard's cards; this adds the coloured light on each row and the disk bar. */
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-top: 1px solid var(--separator);
+}
+
+.status-row:first-of-type {
+  border-top: 0;
+}
+
+.status-label {
+  font-size: 16px;
+}
+
+.status-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--secondary);
+  text-align: right;
+}
+
+.status-light {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+
+.status-light.good {
+  background: var(--good);
+}
+
+.status-light.bad {
+  background: #d93025;
+}
+
+.status-light.warn {
+  background: #e8a200;
+}
+
+.status-bar {
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: var(--field);
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  background: var(--blue);
+}
+
+.status-bar-fill.warn {
+  background: #e8a200;
+}
+
+.status-updated {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.status-password {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.status-password input {
+  flex: 1;
+}

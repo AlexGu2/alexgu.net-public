@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alex Dashboard</string>
+    <string name="strict_mode_name">Alex Dashboard strict mode</string>
+    <string name="strict_mode_description">During a strict Focus session, closes the notification shade and leaves Settings and uninstall screens. It does nothing at other times and does not read what is on your screen.</string>
+</resources>

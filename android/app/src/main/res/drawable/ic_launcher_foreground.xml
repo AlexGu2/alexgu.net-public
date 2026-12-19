@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white rabbit face with upright ears and a thick black outline. Each shape is drawn as a wide black stroke with
+     the white fill on top, ears first and the head over them, so the outline is the same thickness everywhere and
+     the ears and head read as one outlined shape. Scaled down a little to stay inside the area launchers never crop. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.92" android:scaleY="0.92">
+        <!-- Upright ears -->
+        <group android:pivotX="41" android:pivotY="42" android:rotation="-12">
+            <path android:fillColor="#1A1A1A" android:strokeColor="#1A1A1A" android:strokeWidth="6" android:strokeLineJoin="round"
+                android:pathData="M32.5,42 a8.5,16 0 1,0 17,0 a8.5,16 0 1,0 -17,0 z" />
+        </group>
+        <group android:pivotX="67" android:pivotY="42" android:rotation="12">
+            <path android:fillColor="#1A1A1A" android:strokeColor="#1A1A1A" android:strokeWidth="6" android:strokeLineJoin="round"
+                android:pathData="M58.5,42 a8.5,16 0 1,0 17,0 a8.5,16 0 1,0 -17,0 z" />
+        </group>
+        <path android:fillColor="#1A1A1A" android:strokeColor="#1A1A1A" android:strokeWidth="6" android:strokeLineJoin="round"
+            android:pathData="M30,66 a24,16.5 0 1,0 48,0 a24,16.5 0 1,0 -48,0 z" />
+        <group android:pivotX="41" android:pivotY="42" android:rotation="-12">
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M32.5,42 a8.5,16 0 1,0 17,0 a8.5,16 0 1,0 -17,0 z" />
+            <path android:fillColor="#E4E4E4"
+                android:pathData="M37,43 a4,10 0 1,0 8,0 a4,10 0 1,0 -8,0 z" />
+        </group>
+        <group android:pivotX="67" android:pivotY="42" android:rotation="12">
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M58.5,42 a8.5,16 0 1,0 17,0 a8.5,16 0 1,0 -17,0 z" />
+            <path android:fillColor="#E4E4E4"
+                android:pathData="M63,43 a4,10 0 1,0 8,0 a4,10 0 1,0 -8,0 z" />
+        </group>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M30,66 a24,16.5 0 1,0 48,0 a24,16.5 0 1,0 -48,0 z" />
+        <!-- Eyes -->
+        <path android:fillColor="#1A1A1A"
+            android:pathData="M41.6,68 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 z" />
+        <path android:fillColor="#1A1A1A"
+            android:pathData="M59.6,68 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 z" />
+        <!-- Mouth -->
+        <path android:strokeColor="#1A1A1A" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M54,71.5 L54,73.6 M54,73.6 q-2.4,2.8 -4.8,0.2 M54,73.6 q2.4,2.8 4.8,0.2" />
+    </group>
+</vector>
